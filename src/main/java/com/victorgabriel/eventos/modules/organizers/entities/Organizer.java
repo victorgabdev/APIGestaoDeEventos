@@ -15,7 +15,7 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @NoArgsConstructor
 public class Organizer extends BaseEntityUser {
-    private String adress;
+    private String address;
     private String responsible;
 
     @CreationTimestamp

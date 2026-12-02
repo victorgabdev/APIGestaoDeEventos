@@ -1,5 +1,6 @@
 package com.victorgabriel.eventos.shared.entities;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.victorgabriel.eventos.shared.exceptions.CustomException;
 import com.victorgabriel.eventos.shared.security.PasswordUtils;
 import com.victorgabriel.eventos.shared.validations.ValidationUtils;
@@ -28,6 +29,9 @@ public class BaseEntityUser {
     @GeneratedValue(generator = "UUID")
     private UUID id;
     private String email;
+
+    // WRITE_ONLY: aceita a senha na requisicao, mas nunca a devolve na resposta JSON
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String password;
 
     public void setEmail(String email) {

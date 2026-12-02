@@ -1,5 +1,6 @@
 package com.victorgabriel.eventos.modules.customers.controllers;
 
+import com.victorgabriel.eventos.modules.customers.dto.CustomerResponseDTO;
 import com.victorgabriel.eventos.modules.customers.entities.Customer;
 import com.victorgabriel.eventos.modules.customers.services.CreateCustomerService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,7 +20,7 @@ public class CreateCustomerController {
     private CreateCustomerService createCustomerService;
 
     @PostMapping("/")
-    public Customer handle(@RequestBody Customer customer) {
-        return this.createCustomerService.execute(customer);
+    public CustomerResponseDTO handle(@RequestBody Customer customer) {
+        return CustomerResponseDTO.from(this.createCustomerService.execute(customer));
     }
 }

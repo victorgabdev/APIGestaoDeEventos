@@ -1,5 +1,6 @@
 package com.victorgabriel.eventos.modules.organizers.controllers;
 
+import com.victorgabriel.eventos.modules.organizers.dto.OrganizerResponseDTO;
 import com.victorgabriel.eventos.modules.organizers.entities.Organizer;
 import com.victorgabriel.eventos.modules.organizers.services.CreateOrganizerService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,7 +17,7 @@ public class CreateOrganizerController {
     private CreateOrganizerService createOrganizerService;
 
     @PostMapping("/")
-    public Organizer handle(@RequestBody Organizer organizer) {
-        return this.createOrganizerService.execute(organizer);
+    public OrganizerResponseDTO handle(@RequestBody Organizer organizer) {
+        return OrganizerResponseDTO.from(this.createOrganizerService.execute(organizer));
     }
 }
